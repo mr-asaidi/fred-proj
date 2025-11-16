@@ -1,0 +1,33 @@
+name: "centernet_small"
+
+backbone:
+  type: "resnet18"
+  pretrained: false
+  input_channels: 5
+  freeze_bn: false
+
+neck:
+  type: "fpn"
+  channels: [64, 128, 256, 512]
+  out_channels: 64
+
+head:
+  channels: 64
+  num_classes: 1
+  
+  heatmap:
+    head_conv: 64
+    kernel_size: 3
+    
+  wh:
+    head_conv: 64
+    kernel_size: 3
+    
+  offset:
+    head_conv: 64
+    kernel_size: 3
+
+decoder:
+  max_objects: 10
+  score_threshold: 0.3
+  nms_kernel: 3

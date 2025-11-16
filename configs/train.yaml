@@ -1,0 +1,57 @@
+seed: 42
+experiment_name: "centernet_event_drone"
+
+data:
+  batch_size: 8
+  num_workers: 4
+  temporal_bins: 5
+  window_duration_ms: 10
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+model:
+  backbone: "resnet18"
+  input_channels: 5
+  num_classes: 1
+  output_stride: 4
+  heads:
+    heatmap: true
+    wh: true
+    offset: true
+
+training:
+  max_epochs: 100
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  scheduler:
+    type: "cosine"
+    warmup_epochs: 5
+  
+  loss_weights:
+    heatmap: 1.0
+    wh: 0.1
+    offset: 1.0
+
+  gradient_clip: 1.0
+  checkpoint_every_n_epochs: 5
+
+optimizer:
+  type: "adam"
+  betas: [0.9, 0.999]
+
+paths:
+  data_root: "data/raw"
+  processed_root: "data/processed"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.0
+  rotation: 0
+
+decoder:
+  max_objects: 10
+  score_threshold: 0.3
+  nms_kernel: 3

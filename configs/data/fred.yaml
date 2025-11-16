@@ -1,0 +1,34 @@
+name: "FRED"
+description: "Event-based drone detection dataset"
+
+event_format:
+  record_size: 8
+  timestamp_bits: 32
+  x_bits: 14
+  y_bits: 14
+  polarity_bits: 4
+
+sensor:
+  width: 640
+  height: 480
+  temporal_resolution_us: 1
+
+data_paths:
+  dat_file: "*.dat"
+  raw_file: "*.raw"
+  event_frames: "Frames/*.png"
+  event_yolo: "Event_YOLO/*.txt"
+  rgb_frames: "RGB/*.png"
+  rgb_yolo: "RGB_YOLO/*.txt"
+  tracks: "tracks.txt"
+  coordinates: "coordinates.txt"
+
+voxel_grid:
+  num_bins: 5
+  normalization: "zscore"
+  polarity_encoding: "signed"
+
+yolo_format:
+  class_id: 0
+  bbox_format: "cxcywh"
+  normalized: true
